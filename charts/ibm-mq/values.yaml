@@ -181,7 +181,11 @@ route:
       hacrrtraffic: false
     loadBalancer:
       webconsole: false
+      # webconsolePort is the external port the load balancer exposes for the web console. Defaults to 9443 when not set
+      webconsolePort:
       mqtraffic: false
+      # mqtrafficPort is the external port the load balancer exposes for the MQ data traffic. Defaults to 1414 when not set
+      mqtrafficPort:
       # Additional annotations to be added to the load balancer annotations
       annotations: {}
       loadBalancerSourceRanges: []
