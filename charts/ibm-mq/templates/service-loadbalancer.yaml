@@ -31,11 +31,17 @@ spec:
   - port: {{ .Values.route.loadBalancer.mqtrafficPort | default 1414 }}
     targetPort: 1414
     name: qmgr
+    {{- with .Values.route.loadBalancer.mqtrafficNodePort }}
+    nodePort: {{ . }}
+    {{- end }}
   {{- end }}
   {{- if .Values.route.loadBalancer.webconsole }}
   - port: {{ .Values.route.loadBalancer.webconsolePort | default 9443 }}
     targetPort: 9443
     name: console-https
+    {{- with .Values.route.loadBalancer.webconsoleNodePort }}
+    nodePort: {{ . }}
+    {{- end }}
   {{- end }}
   {{- if .Values.route.loadBalancer.loadBalancerSourceRanges }}
   loadBalancerSourceRanges:

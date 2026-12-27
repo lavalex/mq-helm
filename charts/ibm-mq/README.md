@@ -182,8 +182,10 @@ Alternatively, each parameter can be specified by using the `--set key=value[,ke
 | `route.loadBalancer.loadBalancerSourceRanges`          | This is an array of CIDRs that can be added to a loadbalancer to restrict traffic      |`[]`                  |
 | `route.loadBalancer.mqtraffic `     | Controls if a load balancer service is created for the MQ data traffic.      | `false`                                    |
 | `route.loadBalancer.mqtrafficPort`  | The external port the load balancer exposes for the MQ data traffic. The queue manager still listens on 1414 inside the cluster. | `1414` |
+| `route.loadBalancer.mqtrafficNodePort` | The node port number the load balancer service uses for the MQ data traffic. Must be free and within the cluster node port range (30000-32767 by default). When not set, Kubernetes allocates a port. | `""` |
 | `route.loadBalancer.webconsole`     | Controls if a load balancer service is created for the MQ web console.       | `false`                                    |
 | `route.loadBalancer.webconsolePort` | The external port the load balancer exposes for the MQ web console. The web server still listens on 9443 inside the cluster. | `9443` |
+| `route.loadBalancer.webconsoleNodePort` | The node port number the load balancer service uses for the MQ web console. Must be free and within the cluster node port range (30000-32767 by default). When not set, Kubernetes allocates a port. | `""` |
 | `route.nodePort.webconsole`     | Controls if a node port is created for the MQ web console.       | `false`                                    |
 | `route.nodePort.webconsoleNodePort` | The node port number to use for the MQ web console. Requires `route.nodePort.webconsole` to be `true`. Must be free and within the cluster node port range (30000-32767 by default). When not set, Kubernetes allocates a port. | `""` |
 | `route.nodePort.mqtraffic`      | Controls if a node port is created for the MQ data traffic.      | `false`                                    |
