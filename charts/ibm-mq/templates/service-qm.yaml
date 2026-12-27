@@ -24,6 +24,9 @@ spec:
 {{- if .Values.route.nodePort.mqtraffic }}
   - port: 1414
     name: qmgr
+{{- with .Values.route.nodePort.mqtrafficNodePort }}
+    nodePort: {{ . }}
+{{- end }}
 {{- end }}
 {{- if .Values.route.nodePort.hacrrtraffic }}
   - port: 9415

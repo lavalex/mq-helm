@@ -23,6 +23,9 @@ spec:
   ports:
   - port: 9443
     name: console-https
+{{- with .Values.route.nodePort.webconsoleNodePort }}
+    nodePort: {{ . }}
+{{- end }}
   selector:
 {{- include "ibm-mq.pdbSelectorLabels" . | nindent 4 }}
 {{- end }}

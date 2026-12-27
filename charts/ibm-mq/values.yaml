@@ -169,7 +169,11 @@ startupProbe:
 route:
     nodePort:
       webconsole: false
+      # webconsoleNodePort is the node port number to use for the web console. When not set, Kubernetes allocates one
+      webconsoleNodePort:
       mqtraffic: false
+      # mqtrafficNodePort is the node port number to use for the MQ data traffic. When not set, Kubernetes allocates one
+      mqtrafficNodePort:
       hacrrtraffic: false
     openShiftRoute:
       webconsole: false

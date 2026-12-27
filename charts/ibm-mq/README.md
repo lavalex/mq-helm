@@ -183,7 +183,9 @@ Alternatively, each parameter can be specified by using the `--set key=value[,ke
 | `route.loadBalancer.mqtraffic `     | Controls if a load balancer service is created for the MQ data traffic.      | `false`                                    |
 | `route.loadBalancer.webconsole`     | Controls if a load balancer service is created for the MQ web console.       | `false`                                    |
 | `route.nodePort.webconsole`     | Controls if a node port is created for the MQ web console.       | `false`                                    |
+| `route.nodePort.webconsoleNodePort` | The node port number to use for the MQ web console. Requires `route.nodePort.webconsole` to be `true`. Must be free and within the cluster node port range (30000-32767 by default). When not set, Kubernetes allocates a port. | `""` |
 | `route.nodePort.mqtraffic`      | Controls if a node port is created for the MQ data traffic.      | `false`                                    |
+| `route.nodePort.mqtrafficNodePort` | The node port number to use for the MQ data traffic. Requires `route.nodePort.mqtraffic` to be `true`. Must be free and within the cluster node port range (30000-32767 by default). When not set, Kubernetes allocates a port. | `""` |
 | `route.nodePort.hacrrtraffic`   | Controls if a node port is created for the Native HA CRR data traffic.      | `false`                                    |
 | `route.openShiftRoute.webconsole`     | Controls if an OpenShift Route is created for the MQ web console.       | `false`                                    |
 | `route.openShiftRoute.mqtraffic`      | Controls if an OpenShift Route is created for the MQ data traffic.      | `false`                                    |
